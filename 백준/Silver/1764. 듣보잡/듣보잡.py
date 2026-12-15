@@ -1,16 +1,20 @@
 import sys
 input = sys.stdin.readline
 
+# N, M은 500,000 이하의 자연수
 N, M = map(int, input().split())
+
 nohear = set()
-nosee = set()
+result = []
 
 for i in range(N):
     nohear.add(input().rstrip())
-
 for i in range(M):
-    nosee.add(input().rstrip())
+    name = input().rstrip()
+    if name in nohear:
+        result.append(name)
 
-print(len(nohear & nosee))
-for n in sorted(nohear & nosee):
-    print(n)
+result.sort()
+print(len(result))
+for name in result:
+    print(name)
