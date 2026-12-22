@@ -1,37 +1,28 @@
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Collections;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         
-        String height;
-        List<Integer> list = new ArrayList<>();
-
-        while ((height = br.readLine()) != null && !height.isEmpty()){
-            list.add(Integer.parseInt(height));
-        }
-        Collections.sort(list);
+        int[] list = new int[9];
+        for (int i=0; i<9; i++){
+            list[i] = Integer.parseInt(br.readLine());
+        } Arrays.sort(list);
 
         int sum = 0;
-        for (int h: list) sum+=h;
-        int re;
+        for (int h:list) sum += h;
 
         for (int i=0; i<9; i++){
-            for (int j=i+1; j<9; j++){
-                re = sum - list.get(i) - list.get(j);
-
-                if (re==100){
-                    for (int h:list) {
-                        if (h == list.get(i) || h == list.get(j)) continue;
-                        System.out.println(h);
+            for (int j=0; j<9; j++){
+                if (sum - list[i] - list[j] == 100){
+                    for (int k=0; k<9; k++){
+                        if (k == i || k == j) continue;
+                        System.out.println(list[k]);
                     }
                     return;
                 }
-
             }
         }
         
