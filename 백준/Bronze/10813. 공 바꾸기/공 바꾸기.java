@@ -22,6 +22,9 @@ public class Main {
             basket[n1-1] = basket[n2-1]; 
             basket[n2-1] = tmp;
         }
-        for (int b:basket) System.out.print(b+" ");
+        StringBuilder sb = new StringBuilder();
+        for (int b:basket) sb.append(b).append(" ");
+            
+        System.out.print(sb);
     }
 }
