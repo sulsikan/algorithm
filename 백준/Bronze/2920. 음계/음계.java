@@ -1,45 +1,18 @@
-import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
-public class Main{
-    public static void main(String[] args) throws IOException{
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean asc = true, desc = true;
 
-        boolean asc = true, desc = false;
-
-        int[] inputList = new int[8];
-        int[] ascList = {1, 2, 3, 4, 5, 6, 7, 8};
-        int[] descList = {8, 7, 6, 5, 4, 3, 2, 1};
-
-        for (int i=0; i<8; i++){
-            inputList[i] = Integer.parseInt(st.nextToken());
+        for (int i = 1; i <= 8; i++) {
+            int n = sc.nextInt();
+            if (n != i) asc = false;       // 1, 2, ..., 8과 다르면
+            if (n != 9 - i) desc = false;  // 8, 7, ..., 1과 다르면
         }
 
-        for (int i=0; i<8; i++){
-            if (asc==true && ascList[i] == inputList[i]){
-                continue;
-            } else{
-                asc = false;
-                desc = true;
-                break;
-            }
-        }
-        for (int i=0; i<8; i++){
-            if (desc && descList[i] == inputList[i]){
-                continue;
-            }else{
-                desc = false;
-                break;
-            }
-        }
-        
-        if (asc) {
-            System.out.print("ascending");
-        }else if(desc){
-            System.out.print("descending");
-        }else{
-            System.out.print("mixed");
-        }  
+        if (asc) System.out.println("ascending");
+        else if (desc) System.out.println("descending");
+        else System.out.println("mixed");
     }
 }
